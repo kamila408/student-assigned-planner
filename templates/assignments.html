@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1 class="text-center">My Assignments</h1>
+
+    <p class="text-center">
+        Keep track of your homework and upcoming deadlines.
+    </p>
+
+    <div class="card p-4 mt-4">
+
+        <h3>Add a New Assignment</h3>
+
+        <form method="POST" action="/assignments">
+
+            <div class="mb-3">
+                <label class="form-label">Assignment Name</label>
+                <input type="text" name="assignment"
+                       class="form-control"
+                       placeholder="Enter assignment name"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Class</label>
+                <input type="text" name="class_name"
+                       class="form-control"
+                       placeholder="Enter class name"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Due Date</label>
+                <input type="date" name="due_date"
+                       class="form-control"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Add Assignment
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="mt-4">
+        <h3>My Saved Assignments</h3>
+
+        {% if assignments %}
+            {% for item in assignments %}
+                <div class="card p-3 mb-3">
+                    <h5>{{ item.assignment }}</h5>
+                    <p>Class: {{ item.class_name }}</p>
+                    <p>Due Date: {{ item.due_date }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven't added any assignments yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}
+
+
