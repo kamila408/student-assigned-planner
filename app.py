@@ -23,10 +23,10 @@ def assignments():
       })
     return redirect(url_for("assignments"))
   
-return render_template(
-    "assignments.html",
-    assignments=assignments_list
-)
+      return render_template(
+        "assignments.html",
+        assignments=assignments_list
+    )
 
 @app.route("/progress")
 def progress():
