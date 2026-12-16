@@ -29,7 +29,7 @@ assignments=assignments_list
 
 @app.route("/progress")
 def progress():
-return render_template("progress.html")
+    return render_template("progress.html")
 
 if __name__ == "__main__":
-app.run(debug=True)
+    app.run(debug=True)
