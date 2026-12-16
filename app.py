@@ -7,7 +7,7 @@ assignments_list = []
 
 @app.route("/")
 def home():
-return render_template("index.html")
+  return render_template("index.html")
 
 @app.route("/assignments", methods=["GET", "POST"])
 def assignments():
